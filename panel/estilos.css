@@ -51,3 +51,4 @@ select:invalid, select.vacio { color:var(--gris); }
 .aviso { background:#FFF4D0; border:1px solid #F0D98A; border-radius:12px; padding:12px 16px; margin-bottom:16px; }
 .pie { text-align:center; font-size:13px; color:var(--gris); padding:20px; }
 .pie a { color:var(--violeta); }
+[hidden] { display:none !important; }
