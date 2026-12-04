@@ -163,6 +163,7 @@ function tarjeta(v) {
 
   const pintarEstado = (a, pub) => {
     const e = q('estado');
+    q('ahora').hidden = !!(pub && (pub.estado === 'publicando' || pub.estado === 'publicado'));
     if (pub && pub.estado === 'publicando') e.innerHTML = `<span>${T.publicando}</span>`;
     else if (pub && pub.estado === 'publicado') e.innerHTML = `<span class="ok">${T.publicado}</span>` + (pub.url ? ` <a href="${pub.url}" target="_blank">${T.ver}</a>` : '');
     else if (pub && pub.estado === 'error') e.innerHTML = `<span class="err">${T.error}${pub.error}</span>`;
@@ -178,8 +179,8 @@ function tarjeta(v) {
   q('ahora').onclick = async () => {
     try {
       await api('/api/aprobar', datos());
-      await api('/api/publicar', { id: v.id });
       pintarEstado(null, { estado: 'publicando' });
+      await api('/api/publicar', { id: v.id });
       const vigilar = setInterval(async () => {
         const c = await api('/api/cola');
         const x = c.videos.find((y) => y.id === v.id);
