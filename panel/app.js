@@ -199,7 +199,7 @@ async function inicio() {
   traducir();
   $('#btn-conectar').onclick = conectar;
   $('#btn-reconectar').onclick = conectar;
-  const espera = setTimeout(() => aviso(T.permiso), 1500);
+  const espera = API !== location.origin ? setTimeout(() => aviso(T.permiso), 3000) : null;
   try {
     await terminarConexion();
     await cargarCuenta();
