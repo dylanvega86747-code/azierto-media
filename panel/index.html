@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azierto · Publicar en TikTok</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">Z</span><b>Azierto</b><span class="sub" data-t="titulo">Publicar en TikTok</span></div>
+  <div class="idioma"><a href="?lang=es" data-l="es">ES</a> · <a href="?lang=en" data-l="en">EN</a></div>
+</header>
+
+<main>
+  <section id="aviso" class="aviso" hidden></section>
+
+  <section class="tarjeta cuenta" id="cuenta">
+    <div id="sin-cuenta" hidden>
+      <h2 data-t="conecta_t">Conecta tu cuenta de TikTok</h2>
+      <p data-t="conecta_p">Inicia sesión con TikTok para elegir y aprobar qué videos de Azierto se publican en tu perfil.</p>
+      <button id="btn-conectar" class="boton tiktok"><span class="nota-tt">♪</span> <span data-t="conectar">Continuar con TikTok</span></button>
+    </div>
+    <div id="con-cuenta" hidden>
+      <img id="avatar" alt="" class="avatar">
+      <div>
+        <div class="etq" data-t="publicando_en">Publicarás en</div>
+        <div class="nombre" id="nombre"></div>
+        <div class="usuario" id="usuario"></div>
+      </div>
+      <button id="btn-reconectar" class="boton claro" data-t="cambiar">Cambiar de cuenta</button>
+    </div>
+  </section>
+
+  <section id="cola-sec" hidden>
+    <h2 data-t="cola_t">Próximos videos</h2>
+    <p class="ayuda" data-t="cola_p">Revisa cada video, elige quién puede verlo y apruébalo. Los aprobados se publican solos a su hora; nada se publica sin tu aprobación.</p>
+    <div id="cola"></div>
+  </section>
+</main>
+
+<template id="tpl">
+  <article class="tarjeta video">
+    <div class="col-video">
+      <video controls playsinline preload="metadata"></video>
+      <div class="meta"><span class="hora"></span> · <span class="tipo"></span> · <span class="dur"></span></div>
+    </div>
+    <div class="col-form">
+      <label class="campo"><span data-t="texto">Texto del video</span>
+        <textarea class="texto" rows="5" maxlength="2200"></textarea>
+      </label>
+
+      <label class="campo"><span data-t="quien">¿Quién puede ver este video?</span>
+        <select class="privacidad"><option value="" disabled selected data-t="elige">Elige una opción</option></select>
+      </label>
+
+      <fieldset class="campo">
+        <legend data-t="permitir">Permitir a los usuarios</legend>
+        <label class="chk"><input type="checkbox" class="comentarios"> <span data-t="comentarios">Comentarios</span></label>
+        <label class="chk"><input type="checkbox" class="duo"> <span data-t="duo">Dúo</span></label>
+        <label class="chk"><input type="checkbox" class="stitch"> <span data-t="stitch">Stitch</span></label>
+      </fieldset>
+
+      <fieldset class="campo">
+        <label class="interruptor"><input type="checkbox" class="divulgar"> <span data-t="divulgar">Divulgar contenido comercial</span></label>
+        <p class="ayuda" data-t="divulgar_p">Actívalo si este video promociona una marca, un producto o un servicio.</p>
+        <div class="comercial" hidden>
+          <label class="chk"><input type="checkbox" class="marca_propia"> <span data-t="tu_marca">Tu marca</span></label>
+          <p class="ayuda" data-t="tu_marca_p">Promocionas tu propio negocio. El video se etiquetará como «Contenido promocional».</p>
+          <label class="chk"><input type="checkbox" class="contenido_de_marca"> <span data-t="de_marca">Contenido de marca</span></label>
+          <p class="ayuda" data-t="de_marca_p">Promocionas a otra marca o a un tercero. El video se etiquetará como «Colaboración pagada».</p>
+          <p class="aviso-chico falta-tipo" hidden data-t="falta_tipo">Elige si es tu marca, contenido de marca o ambos.</p>
+        </div>
+      </fieldset>
+
+      <p class="consentimiento"></p>
+      <p class="aviso-chico demasiado-largo" hidden></p>
+
+      <div class="acciones">
+        <button class="boton aprobar" disabled></button>
+        <button class="boton claro ahora" disabled data-t="publicar_ahora">Publicar ahora</button>
+      </div>
+      <div class="estado"></div>
+    </div>
+  </article>
+</template>
+
+<footer class="pie">
+  <a href="https://dylanvega86747-code.github.io/azierto-media/terminos/" data-t="terminos">Términos</a> ·
+  <a href="https://dylanvega86747-code.github.io/azierto-media/privacidad/" data-t="privacidad">Privacidad</a> ·
+  <span data-t="pie">Contenido original de Azierto</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
