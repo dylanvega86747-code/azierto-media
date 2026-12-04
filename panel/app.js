@@ -29,6 +29,7 @@ const T = {
     tipos: {}, sin_servidor: 'No encuentro el servidor del panel en esta Mac. Ábrelo con: python azierto.py panel',
     vacio: 'No hay videos próximos.', terminos: 'Términos', privacidad: 'Privacidad', pie: 'Contenido original de Azierto',
     hoy: 'hoy', manana: 'mañana', a_las: 'a las', conectada: (u) => `Cuenta conectada: @${u}`,
+    permiso: 'Si Chrome te pregunta si esta página puede acceder a dispositivos de tu red local, toca «Permitir»: así el panel se conecta con el sistema de Azierto en esta Mac.',
   },
   en: {
     titulo: 'Post to TikTok', conecta_t: 'Connect your TikTok account',
@@ -52,6 +53,7 @@ const T = {
     sin_servidor: 'The panel server is not running on this Mac. Start it with: python azierto.py panel',
     vacio: 'No upcoming videos.', terminos: 'Terms', privacidad: 'Privacy', pie: 'Original Azierto content',
     hoy: 'today', manana: 'tomorrow', a_las: 'at', conectada: (u) => `Connected account: @${u}`,
+    permiso: 'If Chrome asks whether this page may access devices on your local network, click "Allow" so the panel can reach the Azierto publisher on this Mac.',
   },
 }[LANG];
 
@@ -197,11 +199,14 @@ async function inicio() {
   traducir();
   $('#btn-conectar').onclick = conectar;
   $('#btn-reconectar').onclick = conectar;
+  const espera = setTimeout(() => aviso(T.permiso), 1500);
   try {
     await terminarConexion();
     await cargarCuenta();
+    clearTimeout(espera); aviso('');
     if (CUENTA.conectado) await cargarCola();
   } catch (e) {
+    clearTimeout(espera);
     aviso(e.message === 'Failed to fetch' ? T.sin_servidor : T.error + e.message);
   }
 }
