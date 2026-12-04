@@ -4,7 +4,11 @@
 // cuenta las desactivó), divulgación de contenido comercial y la declaración de consentimiento.
 const API = location.origin.startsWith('http://127.0.0.1') || location.origin.startsWith('http://localhost')
   ? location.origin : 'http://127.0.0.1:8787';
-const LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+const LANG = (() => {   // el idioma se recuerda para que siga igual al volver del inicio de sesión de TikTok
+  const q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem('lang', q); return (q || localStorage.getItem('lang')) === 'en' ? 'en' : 'es'; }
+  catch (e) { return q === 'en' ? 'en' : 'es'; }
+})();
 
 const T = {
   es: {
