@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Azierto · Conexión de TikTok</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#211359;color:#fff;font:17px/1.6 system-ui,sans-serif;padding:24px;box-sizing:border-box}main{max-width:620px;width:100%;background:#fff;color:#1c2440;border-radius:24px;padding:36px;box-sizing:border-box}h1{font-size:29px;line-height:1.25;margin:8px 0 20px}.marca{color:#4e2d9b;font-weight:800;letter-spacing:2px}p{margin:14px 0}textarea{box-sizing:border-box;width:100%;min-height:110px;resize:vertical;padding:14px;border:1px solid #c8c3d8;border-radius:10px;font:14px/1.5 monospace}button{border:0;border-radius:10px;background:#4e2d9b;color:#fff;padding:13px 18px;font:inherit;cursor:pointer}button:disabled{background:#7c7888;cursor:default}a{color:#4e2d9b}.nota{color:#5b6275;font-size:14px}[hidden]{display:none!important}
+</style>
+<main>
+<div class="marca">AZIERTO</div>
+<h1 id="titulo">Conexión de TikTok</h1>
+<p id="mensaje">Este retorno se utiliza para conectar únicamente la cuenta de Azierto al sistema de atención. Inicia la autorización desde la herramienta de Azierto para continuar.</p>
+<section id="resultado" hidden>
+<p>Copia este resultado en la herramienta local de autorización de Azierto para terminar la conexión.</p>
+<textarea id="codigo" readonly aria-label="Resultado de autorización"></textarea>
+<p><button id="copiar" type="button">Copiar resultado</button></p>
+<p id="copiado" role="status"></p>
+<p class="nota">El código es de un solo uso. No lo compartas. La herramienta comprobará la solicitud y que la cuenta sea @azierto8 antes de guardar el acceso.</p>
+</section>
+<p class="nota">Esta página no activa el bot ni confirma que TikTok haya aprobado los permisos.</p>
+<p class="nota"><a href="https://azierto.app">Azierto</a> · <a href="../privacidad/">Privacidad</a> · <a href="mailto:contacto@azierto.app">Contacto</a></p>
+</main>
+<script>
+(() => {
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code') || p.get('auth_code');
+  const state = p.get('state');
+  const error = p.get('error') || p.get('error_code');
+  history.replaceState(null, '', location.pathname);
+  const title = document.getElementById('titulo');
+  const message = document.getElementById('mensaje');
+  if (error && error !== '0') {
+    title.textContent = 'La autorización no se completó';
+    message.textContent = 'Regresa a la herramienta de Azierto y vuelve a iniciar la conexión cuando quieras autorizarla.';
+    return;
+  }
+  if (!code) return;
+  if (!state) {
+    title.textContent = 'Falta verificar la solicitud';
+    message.textContent = 'Inicia una autorización nueva desde la herramienta de Azierto. Este resultado no incluye la comprobación necesaria.';
+    return;
+  }
+  const result = JSON.stringify({code, state});
+  title.textContent = 'Autorización recibida';
+  message.textContent = 'Todavía falta verificar y guardar el acceso en la herramienta local.';
+  document.getElementById('codigo').value = result;
+  document.getElementById('resultado').hidden = false;
+  document.getElementById('copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(result);
+      document.getElementById('copiado').textContent = 'Resultado copiado.';
+    } catch {
+      document.getElementById('codigo').select();
+      document.getElementById('copiado').textContent = 'Selecciona y copia el resultado del recuadro.';
+    }
+  });
+})();
+</script>
+</html>
